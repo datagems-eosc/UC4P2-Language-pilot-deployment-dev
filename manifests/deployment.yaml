@@ -93,6 +93,16 @@ spec:
                 configMapKeyRef:
                   name: dg-uc4p2-language-pilot-config
                   key: IN_DATASET_DISCOVERY_URL
+            - name: USE_QUERY_DECOMPOSITION
+              valueFrom:
+                configMapKeyRef:
+                  name: dg-uc4p2-language-pilot-config
+                  key: USE_QUERY_DECOMPOSITION
+            - name: QUERY_DECOMPOSITION_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: dg-uc4p2-language-pilot-config
+                  key: QUERY_DECOMPOSITION_URL
             - name: OIDC_TOKEN_URL
               valueFrom:
                 configMapKeyRef:

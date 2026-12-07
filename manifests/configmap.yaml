@@ -18,6 +18,9 @@ data:
   CROSS_DATASET_SEARCH_MODE: hybrid
   USE_IN_DATASET_DISCOVERY: "1"
   IN_DATASET_DISCOVERY_URL: http://in-dataset-discovery:8080
+  # Decomposition is owned by dg-query-decomposition (IDD /decompose was removed).
+  USE_QUERY_DECOMPOSITION: "1"
+  QUERY_DECOMPOSITION_URL: http://dg-query-decomposition:8080
   OIDC_TOKEN_URL: https://datagems-dev.scayle.es/oauth/realms/dev/protocol/openid-connect/token
   OIDC_CLIENT_ID: swagger-client
   OIDC_SCOPE: openid datagems offline_access
