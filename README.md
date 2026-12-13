@@ -59,8 +59,15 @@ https://datagems-dev.scayle.es/language-pilot/swagger
 https://datagems-dev.scayle.es/language-pilot/tree
 ```
 
+Every API call needs a DataGEMS dev token (`export DG_USERNAME=… DG_PASSWORD=…`). One question takes about 1.5 minutes.
+
 ```bash
 curl -s -X POST "https://datagems-dev.scayle.es/language-pilot/ThematicExploration" \
+  -H "Authorization: Bearer $(curl -sS "https://datagems-dev.scayle.es/oauth/realms/dev/protocol/openid-connect/token" \
+      -H "Content-Type: application/x-www-form-urlencoded" \
+      --data-urlencode "grant_type=password" --data-urlencode "client_id=swagger-client" \
+      --data-urlencode "username=$DG_USERNAME" --data-urlencode "password=$DG_PASSWORD" \
+      --data-urlencode "scope=openid datagems offline_access" | jq -r .access_token)" \
   -H "Content-Type: application/json" \
   -d '{"query": "How did a marriage look like in the 1800s compared to now?"}'
 ```
