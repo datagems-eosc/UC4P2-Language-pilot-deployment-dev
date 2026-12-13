@@ -19,7 +19,7 @@ spec:
         - name: ghcr-pull-secret
       containers:
         - name: dg-uc4p2-language-pilot
-          image: ghcr.io/datagems-eosc/uc4p2-language-pilot:v0.1.36
+          image: ghcr.io/datagems-eosc/uc4p2-language-pilot:v0.1.37
           ports:
             - containerPort: 8080
           env:
@@ -78,6 +78,16 @@ spec:
                 configMapKeyRef:
                   name: dg-uc4p2-language-pilot-config
                   key: CROSS_DATASET_SEARCH_MODE
+            - name: PILOT_RETRIEVAL_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: dg-uc4p2-language-pilot-config
+                  key: PILOT_RETRIEVAL_MODE
+            - name: CROSS_DATASET_DISCOVERY_TIMEOUT
+              valueFrom:
+                configMapKeyRef:
+                  name: dg-uc4p2-language-pilot-config
+                  key: CROSS_DATASET_DISCOVERY_TIMEOUT
             - name: CROSS_DATASET_IDS
               valueFrom:
                 configMapKeyRef:
